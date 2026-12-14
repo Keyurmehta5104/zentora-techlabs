@@ -114,11 +114,20 @@
 
     const frame = () => {
       const vh = window.innerHeight;
-      if (stage) stage.style.setProperty("--s", clamp(window.scrollY / (vh * 0.7)).toFixed(3));
+      // read every position first, then write, and skip whatever is off screen
+      const near = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return r.bottom > -200 && r.top < vh + 200 ? r : null; };
+      const stageOn = near(stage), storyOn = near(storyEl), stackOn = near(stack), pathOn = near(pathEl);
+      const tops = stackOn ? cards.map((c) => c.getBoundingClientRect().top) : [];
+      const cardH = stackOn ? cards.map((c) => c.offsetHeight) : [];
 
-      if (storyEl) {
+      if (stage) {
+        stage.classList.toggle("away", !stageOn);
+        if (stageOn) stage.style.setProperty("--s", clamp(window.scrollY / (vh * 0.7)).toFixed(3));
+      }
+
+      if (storyOn) {
         if (roomy.matches && !calm.matches) {
-          const p = clamp(-storyEl.getBoundingClientRect().top / (storyEl.offsetHeight - vh));
+          const p = clamp(-storyOn.top / (storyOn.height - vh));
           const at = Math.min(beats.length - 1, Math.floor(p * beats.length));
           rail.style.setProperty("--p", p.toFixed(3));
           storyEl.classList.add("live");
@@ -135,15 +144,15 @@
       }
 
       // a card settles back slightly as the next one covers it
-      cards.forEach((c, i) => {
+      if (stackOn) cards.forEach((c, i) => {
         const next = cards[i + 1];
         const covered = next && roomy.matches && !calm.matches
-          ? clamp(1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top - 16) / c.offsetHeight) : 0;
+          ? clamp(1 - (tops[i + 1] - tops[i] - 16) / cardH[i]) : 0;
         c.style.transform = covered ? `scale(${(1 - covered * 0.05).toFixed(4)})` : "";
       });
 
-      if (draw) {
-        const r = pathEl.getBoundingClientRect();
+      if (pathOn) {
+        const r = pathOn;
         const p = calm.matches ? 1 : clamp((vh * 0.62 - r.top) / r.height);
         draw.style.strokeDashoffset = 1 - p;
         const pt = draw.getPointAtLength(p * len);

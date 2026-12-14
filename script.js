@@ -101,7 +101,7 @@
   const pathEl = $("#path");
   if (stage || storyEl || stack || pathEl) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const roomy = window.matchMedia("(min-width: 961px) and (min-height: 700px)");
+    const roomy = window.matchMedia("(min-width: 961px) and (min-height: 580px)");
     const clamp = (n) => Math.max(0, Math.min(1, n));
     const beats = storyEl ? $$(".beat", storyEl) : [];
     const cards = stack ? $$(".stack-card", stack) : [];
@@ -117,10 +117,11 @@
       if (stage) stage.style.setProperty("--s", clamp(window.scrollY / (vh * 0.7)).toFixed(3));
 
       if (storyEl) {
-        if (storyEl.classList.contains("pin")) {
+        if (roomy.matches && !calm.matches) {
           const p = clamp(-storyEl.getBoundingClientRect().top / (storyEl.offsetHeight - vh));
           const at = Math.min(beats.length - 1, Math.floor(p * beats.length));
           rail.style.setProperty("--p", p.toFixed(3));
+          storyEl.classList.add("live");
           beats.forEach((b, i) => {
             b.classList.toggle("on", i === at);
             b.classList.toggle("fixed", p * beats.length - i > 0.42);
@@ -163,7 +164,6 @@
       requestAnimationFrame(() => { queued = false; frame(); });
     };
     const setup = () => {
-      storyEl && storyEl.classList.toggle("pin", roomy.matches && !calm.matches);
       pathEl && pathEl.classList.add("live");
       request();
     };

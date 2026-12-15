@@ -101,10 +101,11 @@
   const pathEl = $("#path");
   if (stage || storyEl || stack || pathEl) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const roomy = window.matchMedia("(min-width: 961px) and (min-height: 580px)");
+    const roomy = window.matchMedia("(min-width: 961px) and (min-height: 580px), (max-width: 960px) and (min-height: 620px)");
     const clamp = (n) => Math.max(0, Math.min(1, n));
     const beats = storyEl ? $$(".beat", storyEl) : [];
     const cards = stack ? $$(".stack-card", stack) : [];
+    const pin = storyEl && $(".story-pin", storyEl);
     const rail = storyEl && $(".beat-rail", storyEl);
     const draw = pathEl && $(".path-draw", pathEl);
     const planet = pathEl && $(".path-planet", pathEl);
@@ -127,7 +128,7 @@
 
       if (storyOn) {
         if (roomy.matches && !calm.matches) {
-          const p = clamp(-storyOn.top / (storyOn.height - vh));
+          const p = clamp(-storyOn.top / (storyOn.height - pin.offsetHeight));
           const at = Math.min(beats.length - 1, Math.floor(p * beats.length));
           rail.style.setProperty("--p", p.toFixed(3));
           storyEl.classList.add("live");

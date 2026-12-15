@@ -947,3 +947,80 @@ h1 .grad, h2 .grad, .stack-copy h3 .grad, .beat-copy h3 .grad { font-family: var
 @keyframes rise { from { transform: translateY(22px); } }
 .stage-planet, .stack-card { will-change: transform; }
 .stage.away .stage-chip { animation-play-state: paused; }
+
+/* ---------- phones and tablets: the same scroll scenes as on a laptop ---------- */
+@media (max-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .story { height: 340vh; height: 340svh; padding: 0; }
+  .js .story .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 84px 0 20px; }
+  .js .story .story-pin > .container { height: 100%; display: flex; flex-direction: column; }
+  .js .story .section-head { margin-bottom: 18px; }
+  .js .story .beats { flex: 1; min-height: 0; display: block; }
+  .js .story .beat { position: absolute; inset: 22px 0 0; display: flex; flex-direction: column; align-items: stretch; gap: 18px; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+  .js .story .beat.on, .js .story:not(.live) .beat:first-of-type { opacity: 1; visibility: visible; }
+  .js .story .beat-copy { transform: translateY(18px); transition: transform .8s var(--ease); }
+  .js .story .beat.on .beat-copy { transform: none; }
+  .js .story .scene { flex: 1; height: auto; min-height: 0; max-height: 460px; }
+  .js .story .beat-rail { display: block; position: absolute; left: 7px; right: 7px; top: 4px; height: 2px; border-radius: 2px; background: var(--border); }
+  .beat-rail i { background: linear-gradient(90deg, #00b8f0, #6c4df6); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .beat-rail::after { left: calc(var(--p, 0) * 100% - 6px); top: -5px; width: 12px; height: 12px; box-shadow: 0 0 0 5px rgba(0,184,240,.2); }
+}
+@media (max-width: 640px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .story .section-head h2 { font-size: 1.9rem; }
+  .js .story .beat-copy h3 { font-size: 1.6rem; }
+  .js .story .beat-copy p { margin-top: 10px; font-size: .94rem; line-height: 1.5; }
+  .js .story .beat-fix { margin-top: 10px; font-size: .92rem; }
+  .js .story .panel { width: 206px; padding: 12px 14px; }
+  .js .story .panel-top { padding-bottom: 8px; margin-bottom: 4px; font-size: .68rem; align-items: baseline; }
+  .js .story .panel-top b { font-size: .82rem; }
+  .js .story .row { padding: 3px 0; font-size: .76rem; }
+  .js .story .row.total { margin-top: 4px; padding-top: 7px; font-size: .95rem; }
+  .js .story .panel-btn { margin-top: 8px; padding: 7px; font-size: .76rem; }
+  .js .story .slip { width: 72px; padding: 8px; font-size: .68rem; }
+  .js .story .slip span { font-size: .62rem; }
+  .js .story .sl1 { left: 6px; top: 8%; } .js .story .sl2 { right: 6px; top: 30%; } .js .story .sl3 { left: 6px; bottom: 8%; }
+  .js .story .paper { width: 180px; height: 220px; }
+  .js .story .stock-line { left: 14px; bottom: 20px; transform: translateY(24px); }
+  .js .story .fixed .stock-line { transform: none; }
+}
+@media (max-width: 960px) and (min-height: 620px) {
+  .stack { gap: 18px; }
+  .stack-card { position: sticky; top: calc(76px + var(--i) * 9px); }
+}
+@media (max-width: 640px) and (min-height: 620px) {
+  .stack-card { display: flex; flex-direction: column; align-items: stretch; gap: 18px; height: 520px; padding: 24px 20px 22px; }
+  .stack-copy h3 { font-size: 1.85rem; }
+  .stack-copy p { margin: 10px 0 14px; font-size: .94rem; line-height: 1.5; }
+  .stack-card .pills { display: none; }
+  .stack-media { flex: 1; min-height: 0; display: grid; align-content: center; }
+  .stack-card .switches { width: 100%; padding: 4px 18px 6px; border-radius: 18px; box-shadow: 0 14px 34px rgba(15,30,90,.13); }
+  .stack-card .sw-head { padding: 8px 0; } .stack-card .sw-head strong { font-size: 1rem; }
+  .stack-card .sw { padding: 6px 0; font-size: .86rem; }
+  .stack-card .sw:nth-child(n+6) { display: none; }
+  .stack-card .sw i { width: 38px; height: 22px; } .stack-card .sw i::after { width: 16px; height: 16px; } .stack-card .sw.on i::after { left: 19px; }
+  .stack-card .siteart { padding-bottom: 9%; }
+  .stack-card .sa-body { padding: 14px 16px; } .stack-card .sa-body b { height: 14px; margin-bottom: 6px; }
+  .stack-card .siteart .sa-body p { height: 6px; margin-top: 8px; } .stack-card .siteart .sa-body p + p { margin-top: 5px; }
+  .stack-card .sa-body u { margin-top: 10px; padding: 5px 13px; font-size: .74rem; } .stack-card .sa-tiles { margin-top: 12px; } .stack-card .sa-tiles s { height: 30px; }
+  .stack-card .counter { width: 100%; padding: 12px; border-radius: 24px; }
+  .stack-card .ct-top { margin-bottom: 8px; } .stack-card .ct-top strong { font-size: 1rem; }
+  .stack-card .ct-grid { gap: 8px; } .stack-card .ct-grid div { padding: 10px; gap: 6px; font-size: .76rem; border-radius: 14px; }
+  .stack-card .ct-grid .ct-main { padding: 13px 16px; font-size: 1.1rem; } .stack-card .ct-main .li { width: 26px; height: 26px; }
+  .stack-card .flow { gap: 18px; } .stack-card .flow-in { padding: 12px 26px; } .stack-card .flow-in strong { font-size: 1.1rem; } .stack-card .flow-in::after { height: 18px; }
+  .stack-card .flow-out { gap: 8px; } .stack-card .flow-out div { padding: 7px 8px; border-radius: 14px; } .stack-card .flow-out b { margin-top: 1px; font-size: .95rem; }
+}
+@media (max-width: 640px) {
+  /* the curved line runs down the left, with the steps following its swing */
+  .path > svg { display: block; left: -16px; width: 140px; height: 616px; transform: none; }
+  .path ol { margin: 0; border: 0; }
+  .path-step, .path-step:nth-child(odd) { height: 154px; padding: 0; margin-left: 64px; }
+  .path-step:nth-child(even) { margin-left: 124px; }
+  .js .path.live .path-step { opacity: .35; } .js .path.live .path-step.hit { opacity: 1; }
+  .path-num { display: none; }
+  .path-step h3 { font-size: 1.6rem; } .path-step p { margin-top: 4px; font-size: .95rem; line-height: 1.45; } .path-step .step-note { font-size: .86rem; }
+}
+@media (max-width: 380px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .story .panel { width: 190px; padding: 12px; }
+  .js .story .panel-top { font-size: .62rem; gap: 6px; }
+  .js .story .slip { width: 62px; padding: 7px 6px; font-size: .62rem; }
+  .js .story .sl1, .js .story .sl3 { left: 3px; } .js .story .sl2 { right: 3px; }
+}
